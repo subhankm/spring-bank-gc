@@ -1,0 +1,38 @@
+server:
+  port: 8082
+  servlet:
+    context-path: /accounts
+
+spring:
+  application:
+    name: account-service
+  main:
+    banner-mode: "off"
+  output:
+    ansi:
+      enabled: always
+  datasource:
+    url: jdbc:h2:mem:acc-db
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+# Feign Client Configuration
+auth-service:
+  url: http://localhost:8081
+
+customer-service:
+  url: http://localhost:8083
+
+transaction-service:
+  url: http://localhost:8084
+
+# This Temporarily  disables Eureka client for this service
+eureka:
+  client:
+    enabled: false

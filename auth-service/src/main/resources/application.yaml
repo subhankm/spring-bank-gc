@@ -1,0 +1,32 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /auth
+
+spring:
+  application:
+    name: auth-service
+  main:
+    banner-mode: "off"
+  output:
+    ansi:
+      enabled: always
+  datasource:
+    url: jdbc:h2:mem:auth-db
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true                # enable H2 console
+      path: /h2-console            # access URL for H2 console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+
+# This Temporarily  disables Eureka client for this service
+eureka:
+  client:
+    enabled: false
